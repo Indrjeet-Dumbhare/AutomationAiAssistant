@@ -5,6 +5,8 @@ node_modules/
 .env
 .env.*
 
+!**/.env.example
+
 # Build output
 dist/
 build/
@@ -19,3 +21,7 @@ coverage/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Google Cloud credentials
+serviceAccountKey.json
+backend/serviceAccountKey.json
