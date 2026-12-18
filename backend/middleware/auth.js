@@ -13,7 +13,9 @@ const protect = async (req,res,next) => {
             return res.satus(404).json({message:"user not found"})
         }
         req.user = user
+        
         next();
+
     } catch (error) {
         return res.status(500).json({messagge:`autentication error : ${error}`})
     }

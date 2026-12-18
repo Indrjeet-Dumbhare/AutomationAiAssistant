@@ -20,11 +20,11 @@ export const login = async (req,res) => {
                     email:decoded.email,
                     profilePicture:decoded.picture
                 },
-                $setOnInser:{
+                $setOnInsert:{
                     firebaseUid:decoded.uid
                 }
             },
-            {
+            {   
                 upsert:true,
                 returnDocument:"after"
             }
