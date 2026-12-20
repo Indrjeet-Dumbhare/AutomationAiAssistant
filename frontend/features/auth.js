@@ -3,7 +3,6 @@ import api from "./api.js";
 
 export const login = async (token) => {
     try {
-
         const {data} = await api.post('/api/auth/login',{token})
         return data
     } catch (error) {
@@ -13,8 +12,8 @@ export const login = async (token) => {
 
 export const logout = async () => {
     try {
-        const {data} = api.post("/api/auth/logout")
-        console.log(data)
+        const {data} =await  api.post("/api/auth/logout")
+      
         return data;
     } catch (error) {
         console.log(error)
@@ -23,11 +22,11 @@ export const logout = async () => {
 
 export const me = async ()=> {
     try {
-        const {data} = api.get("/api/auth/me");
-        console.log(data)
-        return data;
+        const response =await  api.get("/api/auth/me");
+        return response.data;
     } catch (error) {
-        console.log(error)
+        console.error("Auth error:", error.response?.data || error.message);
+        throw error;
     }
     
 }
