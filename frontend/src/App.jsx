@@ -21,13 +21,13 @@ function App() {
     fetch();
   },[])
 
-  const userData = useSelector(state => state.user)
-
+  const userData = useSelector(state => state.user.userData)
+  console.log(userData)
   return (
     <BrowserRouter>
       <Routes>
-        <Route path='/login' element={userData?<Navigate to={'/'}/>:<Login />} />
-        <Route path='/' element={userData?<Home />:<Navigate to={"/login"} />} />
+        <Route path='/login' element={userData?<Navigate to={'/'} replace/>:<Login />} />
+        <Route path='/' element={userData?<Home />:<Navigate to={"/login"} replace/>} />
       </Routes>
     </BrowserRouter>
   );
