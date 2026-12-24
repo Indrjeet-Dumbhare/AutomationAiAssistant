@@ -5,6 +5,9 @@ import { me } from '../features/auth.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUserData } from './redux/userSlice.js';
 import Home from './pages/Home.jsx';
+import Agents from './pages/Agents.jsx';
+import Integration from './pages/Integration.jsx';
+import CreateAgents from './pages/CreateAgents.jsx';
 
 function App() {
   const dispatch = useDispatch();
@@ -28,6 +31,10 @@ function App() {
       <Routes>
         <Route path='/login' element={userData?<Navigate to={'/'} replace/>:<Login />} />
         <Route path='/' element={userData?<Home />:<Navigate to={"/login"} replace/>} />
+        <Route path='/agents' element={userData?<Agents />:<Navigate to={"/login"} replace/>} />
+        <Route path='/integration' element={userData?<Integration />:<Navigate to={"/login"} replace/>} />
+        <Route path='/agents/new' element={userData?<CreateAgents />:<Navigate to={"/login"} replace/>} />
+
       </Routes>
     </BrowserRouter>
   );

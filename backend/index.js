@@ -4,6 +4,7 @@ import connectDb from './config/db.js';
 import cors from "cors"
 import cookieParser from 'cookie-parser';
 import authRouter from './routes/auth.router.js';
+import agentRouter from './routes/agent.routes.js';
 dotenv.config();
 
 const app = express();
@@ -17,6 +18,7 @@ app.use(cors({
 app.use(cookieParser())
 
 app.use("/api/auth",authRouter)
+app.use('/api/agent',agentRouter)
 app.listen(port,()=>{
     connectDb()
     console.log(`server started at : http://localhost:${port}`);

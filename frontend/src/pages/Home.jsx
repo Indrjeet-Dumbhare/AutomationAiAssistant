@@ -63,23 +63,29 @@ function Home() {
 
               <DropdownMenuContent
                 align="end"
-                className='w-52 rounded-2xl border border-white/10 bg-zinc-900 p-1.5 text-zinc-100 shadow-2xl shadow-black/50 ring-0'
+                className='w-48 rounded-2xl border border-white/10 bg-zinc-900 p-1.5 text-zinc-100 shadow-2xl shadow-black/50 ring-0'
               >
-
                 <DropdownMenuItem className={itemClass}>
-                  <Link to={'/agents'} className='flex items-center gap-2.5'> <Bot /> Agents</Link> 
+                  <Link to={'/agents'} className='flex flex-1 items-center gap-2.5'>
+                   <Bot /> Agents</Link> 
                 </DropdownMenuItem>
 
                 <DropdownMenuSeparator className={'bg-zinc-600'}/>
 
                 <DropdownMenuItem className={itemClass}>
-                  <Link to={'/agents/new'} className='flex items-center gap-2.5'> <Plus /> Create New Agent</Link> 
+                  <Link to={'/agents/new'} className='flex flex-1 items-center gap-2.5'>
+                  
+                      <Plus /> Create New Agent
+                  
+                  </Link> 
                 </DropdownMenuItem>
 
                 <DropdownMenuSeparator className={'bg-zinc-600'}/>
 
                 <DropdownMenuItem className={itemClass}>
-                  <Link to={'/integration'} className='flex items-center gap-2.5'> <PlugZap /> Integration</Link> 
+                  <Link to={'/integration'} className='flex flex-1 items-center gap-2.5'> 
+                    <PlugZap /> Integration
+                  </Link> 
                 </DropdownMenuItem>
                 
               </DropdownMenuContent>
