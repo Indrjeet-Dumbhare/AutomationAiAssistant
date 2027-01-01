@@ -26,36 +26,63 @@ export const getAllAgents = async (req,res) => {
         
         const userId = req.user?._id
         
-        const agents = Agent.find({
+        const agents = await Agent.find({
             userId
         })
         return res.status(200).json(agents)
     } catch (error) {
+        console.log(error)
         return res.status(500).json({message: `get all agents error: ${error}`})
     }
 }
 
-export const getAgentById = async (req,res) => {
+export const getAgentById = async (req, res) => {
     try {
-        const userId = req.user?._id
-        const agentId = req.params.id 
+        const userId = req.user?._id;
+        const agentId = req.params.id;
 
-        const agent = await Agent.findById({agentId})
+        const agent = await Agent.findOne({
+            _id: agentId,
+            userId: userId
+        });
 
-        return res.status(200).json(agent)
+        if (!agent) {
+            return res.status(404).json({
+                message: "Agent not found"
+            });
+        }
+
+        return res.status(200).json(agent);
+
     } catch (error) {
-        return res.status(500).json({message: `get agent error: ${error}`})
+        return res.status(500).json({
+            message: `Get agent error: ${error.message}`
+        });
     }
-}
+};
 
 export const deleteAgentById = async (req,res) => {
     try {
-        const agentId = req.params.id 
+        const userId = req.user?._id;
+        const agentId = req.params.id;
 
-        const agent = await Agent.findByIdAndDelete({agentId})
+        const agent = await Agent.findByIdAndDelete({
+            _id: agentId,
+            userId: userId
+        })
         
-        return res.status(200).json({message:'agent deleted'})
+        if (!agent) {
+            return res.status(404).json({
+                message: "Agent not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Agent deleted successfully"
+        });
+
     } catch (error) {
+        console.error("Delete Agent Error:", error);
         return res.status(500).json({message: `delete agent error: ${error}`})
     }
 }

@@ -1,7 +1,7 @@
 
 import { ArrowLeft, Bot, Workflow, Check } from 'lucide-react'
 import React, { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -67,6 +67,7 @@ function CreateAgents() {
   const [selectedTools, setSelectedTools] = useState([])
   const [error,setError] = useState("")
   const [loading,setLoading] = useState(false)
+  const navigate = useNavigate();
 
   // Toggle tool selection
   const toggleTool = (id) => {
@@ -92,6 +93,9 @@ function CreateAgents() {
 
       console.log("Agent Data:", data)
       setLoading(false)
+
+      navigate("/agents")
+
     } catch (error) {
       console.log(error)
       setError(error.message);
@@ -203,7 +207,7 @@ function CreateAgents() {
                   rows={6}
                   value={knowledgeBase}
                   onChange={e => setKnowledgeBase(e.target.value)}
-                  className={`${fieldStyle} min-h-[225px] resize-y p-4 leading-relaxed`}
+                  className={`${fieldStyle} min-h-56.25 resize-y p-4 leading-relaxed`}
                 />
 
               </div>
@@ -298,8 +302,7 @@ function CreateAgents() {
 
               </div>
               
-              {error.length > 0 ? <p className="text-red-500">{error}</p> : <Navigate to={'/agents'}/>}
-              
+              {error && <p className="text-red-500">{error}</p>}
 
             </div>
 
